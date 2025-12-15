@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Button Color Change on Hover Without Cursor Change</title>
+<style>
+  .a4-button {
+    width: 150px;
+    height: calc(150px * 1.41);
+    background-color: #1976d2;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 18px;
+    cursor: default; /* курсорыг өөрчлөхгүй */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    user-select: none;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+  }
+
+  .a4-button:hover {
+    background-color: #ef6c00; /* өнгө өөрчлөгдөх */
+    transform: scale(1.1); /* томрох */
+    /* cursor-оо бичихгүй байвал солигдохгүй */
+  }
+</style>
+</head>
+<body>
+
+<button class="a4-button">Button</button>
+
+</body>
+</html>

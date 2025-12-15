@@ -1,0 +1,81 @@
+.container{
+    display: flex;
+    justify-content: center;
+    width: 100vw;
+    height: 520vh;
+    background-color:pink ;
+    font-size: 40px;
+    
+
+.box1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+    width: 100px;
+    height: 130px;
+    background-color: silver;
+    border: 5px solid black;
+    border-left: 5px dotted red;
+}
+.box2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-right: 10px;
+    margin-left: 10px;
+   width: 100px;
+    height: 130px;
+    background-color: silver
+    border: 5px solid black;
+    border-left: 5px dotted red;
+}
+.box3{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-right: 10px;
+    margin-left: 10px;
+   width: 100px;
+    height: 130px;
+    background-color: silver
+    border: 5px solid black;
+    border-left: 5px dotted red;
+}
+.box4{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-right: 10px;
+    margin-left: 10px;
+   width: 100px;
+    height: 130px;
+    background-color: silver
+    border: 5px solid black;
+    border-left: 5px dotted red;
+}
+.box5{
+    border: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-right: 10px;
+    margin-left: 10px;
+   width: 100px;
+    height: 130px;
+    background-color: rgb(67, 121, 240)
+}
+.box1:hover,
+.box2:hover,
+.box3:hover,
+.box4:hover{
+    background-color: cadetblue;
+    cursor: pointer;
+    transform: scale(1.1);
+}
+@keyframes
+}

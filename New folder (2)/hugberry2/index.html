@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Hugberry Online Shop</title>
+  </head>
+
+  <body class="bg-gray-100 text-black flex flex-col items-center p-6 text-lg">
+    <h1 class="font-bold text-2xl mb-6">Hugberry Online Shop</h1>
+
+
+    <div
+      id="product-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-6xl"
+    ></div>
+
+
+    <div
+      id="modal"
+      class="fixed inset-0 bg-gray-700 bg-opacity-40 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 z-50"
+    >
+      <div
+        class="bg-white rounded-2xl w-[26rem] p-6 shadow-lg relative transform scale-95 transition-transform duration-300 text-center"
+      >
+
+        <button
+          id="closeModalX"
+          class="absolute top-2 right-3 text-2xl text-gray-500 hover:text-gray-700"
+        >
+          &times;
+        </button>
+
+        <img
+          id="modalImg"
+          src=""
+          alt="Product Image"
+          class="rounded-lg h-64 w-full object-cover mb-4"
+        />
+        <h2 id="modalName" class="font-bold text-2xl text-center"></h2>
+        <p id="modalPrice" class="text-gray-600 text-center my-2 text-lg"></p>
+        <p
+          id="modalDesc"
+          class="text-gray-700 text-center text-base leading-relaxed mb-6 px-3"
+        ></p>
+
+        <div class="flex justify-center gap-3">
+          <button
+            class="bg-red-500 text-white px-5 py-2 rounded-md hover:bg-gray-400 text-base font-semibold"
+          >
+            Add to card
+          </button>
+          <button
+            id="closeModalBtn"
+            class="bg-gray-300 text-black px-5 py-2 rounded-md hover:bg-gray-400 text-base font-semibold"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!--  Script -->
+    <script>
+      const products = [
+        {
+          name: "Froggy",
+          price: "$25",
+          img: "https://i.pinimg.com/1200x/c4/12/38/c41238dc82d332f4f1514216c135f59b.jpg",
+          desc: "Froggy is a carefully sewn plush toy shaped like a green frog, made from soft, high-quality materials. Every part of it is filled with dense, cushiony stuffing, making it perfect as a cuddly comfort pillow or a playful companion for children.",
+        },
+        {
+          name: "Sunny",
+          price: "$20",
+          img: "https://i.pinimg.com/736x/52/81/9b/52819b56718fb156622419872be51f84.jpg",
+          desc: "Sunny is a cheerful yellow plush sun, crafted from soft premium fabric and full of cuddly stuffing — perfect for hugs and smiles.",
+        },
+        {
+          name: "Bunny",
+          price: "$15",
+          img: "https://i.pinimg.com/736x/a9/43/16/a94316e1a5acdd6fdbbfe979eb7e210c.jpg",
+          desc: "Bunny is a soft, green plush rabbit made for snuggles. Its fluffy filling and cute design make it an adorable companion for kids.",
+        },
+        {
+          name: "Dino",
+          price: "$32",
+          img: "https://i.pinimg.com/1200x/95/60/ab/9560abf530d0a9d7dc9c471f762f4763.jpg",
+          desc: "Dino is a charming dinosaur plush, made from top-quality fabric and filled with soft stuffing. Great for cuddles or playful adventures!",
+        },
+        {
+          name: "Giraffe",
+          price: "$27",
+          img: "https://i.pinimg.com/736x/4f/0b/bc/4f0bbcb70bcc9d7d56ceb4734994ae48.jpg",
+          desc: "Giraffe is a plush friend with a long neck and a warm smile. Its golden fur and soft body make it a perfect cuddle companion.",
+        },
+        {
+          name: "Lamb",
+          price: "$18",
+          img: "https://i.pinimg.com/736x/b6/1a/c4/b61ac4667ce53041bba3e89a7259b6b8.jpg",
+          desc: "Lamb is a fluffy white plush toy made from soft material, ideal for bedtime cuddles and gentle playtime fun.",
+        },
+      ];
+
+      const grid = document.getElementById("product-grid");
+      const modal = document.getElementById("modal");
+      const modalImg = document.getElementById("modalImg");
+      const modalName = document.getElementById("modalName");
+      const modalPrice = document.getElementById("modalPrice");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalContent = modal.querySelector("div");
+
+      //  Generate Product Cards
+      products.forEach((p) => {
+        const card = document.createElement("div");
+        card.className =
+          "bg-white p-4 rounded-xl flex flex-col items-center shadow-md hover:shadow-lg transition cursor-pointer";
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}" class="rounded-md h-60 w-full object-cover" />
+          <h3 class="font-semibold mt-3 text-lg">${p.name}</h3>
+          <span class="text-gray-600 mt-1">${p.price}</span>
+          <button class="mt-3 bg-red-500 text-white h-8 w-20 rounded-md hover:bg-gray-400">View</button>
+        `;
+        card.addEventListener("click", () => openModal(p));
+        grid.appendChild(card);
+      });
+
+      //  Open Modal with Animation
+      function openModal(product) {
+        modalImg.src = product.img;
+        modalName.textContent = product.name;
+        modalPrice.textContent = `Price: ${product.price}`;
+        modalDesc.textContent = product.desc;
+
+        modal.classList.remove("opacity-0", "pointer-events-none");
+        modal.classList.add("opacity-100");
+
+        setTimeout(() => {
+          modalContent.classList.add("scale-100");
+        }, 10);
+      }
+
+      //  Close Modal Function
+      function closeModal() {
+        modal.classList.add("opacity-0", "pointer-events-none");
+        modal.classList.remove("opacity-100");
+        modalContent.classList.remove("scale-100");
+      }
+
+      // ✖ Event Listeners for Close Buttons
+      document.getElementById("closeModalBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeModal();
+      });
+
+      document.getElementById("closeModalX").addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeModal();
+      });
+
+      // ✖ Close on background click
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+  <div class="w-full min-h-screen bg-gray-300 flex justify-center items-center">
+    <div class="w-[480px] h-[450px] bg-white p-6 pt-12 rounded-lg shadow-lg">
+      <div class="mb-12">
+        <h1 class="font-bold text-3xl">Нэвтрэх хэсэг</h1>
+      </div>
+
+      <div id="loginForm">
+        <div class="flex flex-col gap-3 mb-3">
+          <input id="usernameInput" name="username" class="w-full h-12 border rounded-md px-3" type="text" placeholder="Username">
+          <input id="passwordInput" name="password" class="w-full h-12 border rounded-md px-3" type="password" placeholder="Password">
+        </div>
+
+        <div class="w-full flex justify-center">
+          <div class="">
+            <button onclick="clicked()" class="w-108 h-12 bg-blue-700 rounded-lg text-white font-bold text-lg" type="button">Нэвтрэх</button>
+
+            <p id="message" class="font-semibold text-lg hidden"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const USERNAME = 'User';
+    const PASSWORD = 'Pass';
+
+    function getInfo() {
+      const username = document.getElementById('usernameInput').value;
+      const password = document.getElementById('passwordInput').value;
+      return { username, password };
+    }
+
+    function checkInfo(username, password) {
+      return username === USERNAME && password === PASSWORD;
+    }
+
+    function message(isSuccess) {
+      const messageElement = document.getElementById('message');
+      messageElement.classList.remove('hidden', 'text-green-600', 'text-red-600');
+
+      if (isSuccess) {
+        messageElement.textContent = 'Амжилттай нэвтэрлээ!!!';
+        messageElement.classList.add('text-green-600');
+      } else {
+        messageElement.textContent = 'Хэрэглэгчийн нэр эсвэл нууц үг буруу байна.';
+        messageElement.classList.add('text-red-600');
+      }
+    }
+
+    function clicked() {
+      const { username, password } = getInfo();
+      const loginSuccessful = checkInfo(username, password);
+      message(loginSuccessful);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11B</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gray-50  8">
+
+  <div class="max-w-2xl mx-auto bg-white p-6 rounded-xl shadow-md">
+    <h1 class="text-3xl font-bold text-center text-indigo-600 mb-6">Тэкст Өөрчлөх 11B</h1>
+
+    <div class="flex flex-wrap justify-center gap-4 mb-8">
+      <button 
+        onclick="changeText()" 
+        class="bg-blue-600 hover:scale-105 transition-transform text-white font-medium px-4 py-2 rounded-lg  ">
+        Тэкст өөрчлөх
+      </button>
+
+      <button 
+        onclick="addText()" 
+        class="bg-green-600 hover:scale-105 transition-transform text-white font-medium px-4 py-2 rounded-lg ">
+        Шинэ тэкст нэмэх
+      </button>
+
+      <button 
+        onclick="deleteLastText()" 
+        class="bg-red-600 hover:scale-105 transition-transform text-white font-medium px-4 py-2 rounded-lg ">
+        Сүүлчийн тэкст устгах
+      </button>
+      
+    <div id="textContainer" class="space-y-3 text-lg text-gray-800">
+      <p>Энэ бол анхны тэкст юм.</p>
+    </div>
+  </div>
+
+
+  <script>
+    function changeText() {
+      const container = document.getElementById('textContainer');
+      if (container.firstElementChild) {
+        container.firstElementChild.textContent = ' Тэкст амжилттай өөрчлөгдлөө!';
+      } else {
+        alert('Өөрчлөх текст алга байна!');
+      }
+    }
+    function addText(){
+      const container = document.getElementById('textContainer');
+      const newText = document.createElement("p");
+      newText.textContent = 'shine text nemegdle!';
+       container.appendChild(newText);
+    }
+   
+
+    function deleteLastText() {
+      const container = document.getElementById('textContainer');
+      if (container.lastElementChild) {
+        container.removeChild(container.lastElementChild);
+      } else {
+        alert('Устгах текст алга байна!');
+      }
+    }
+  </script>
+
+</body>
+</html>

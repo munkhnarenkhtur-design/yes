@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo</title>
+    <link rel="stylesheet" href="style.css">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+    <div class="container">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaYQe7sk8paP8GwcE7D6iEMSmj82HEVN8lZg&s">
+        <h1>Todo list</h1>
+        <input id="addInput" type="text" placeholder="Daalgawar nemeh...">
+
+        <button onclick="myFunction()">nemeh</button>
+
+        <ul id="TodoList" class="flex flex-col"></ul>
+    </div>
+
+    <script>
+    function myFunction() {
+        const input = document.getElementById('addInput');
+        const todoList = document.getElementById('TodoList');
+        const taskText = input.value.trim();
+
+        if (!taskText) {
+            alert("Даалгавраа бичнэ үү!");
+            return;
+        }
+
+        const taskDiv = document.createElement('div');
+        taskDiv.className = "flex justify-between items-center  bg-stone-300 w-100 h-10 rounded-md ml-10 mt-2 p-2";
+
+        const taskP = document.createElement('p');
+        taskP.textContent = taskText;
+        taskP.className = "text-lg";
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = "✖️";
+
+        deleteBtn.addEventListener('click', () => {
+            taskDiv.remove(); 
+        });
+
+        taskDiv.appendChild(taskP);
+        taskDiv.appendChild(deleteBtn);
+        todoList.appendChild(taskDiv);
+
+        input.value = "";
+    }
+</script>
+
+
+</body>
+</html>

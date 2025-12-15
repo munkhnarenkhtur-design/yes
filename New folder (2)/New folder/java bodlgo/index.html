@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Тооны Бодлогууд</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 30px;
+      margin: 0;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    section {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    h3 {
+      margin-top: 0;
+      color: #5a3ec8;
+    }
+
+    input[type="number"] {
+      width: 120px;
+      padding: 8px 10px;
+      margin: 5px 5px 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #667eea;
+      color: #fff;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #5a67d8;
+    }
+
+    p {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      input[type="number"], button {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Тооны бодлогууд</h1>
+
+  <section>
+    <h3>1. Хоёр тооны их</h3>
+    <input id="n1" type="number" placeholder="Тоон 1">
+    <input id="n2" type="number" placeholder="Тоон 2">
+    <button onclick="max2()">Бодолт</button>
+    <p id="r1"></p>
+  </section>
+
+  <section>
+    <h3>2. Хоёр тооны бага</h3>
+    <input id="n3" type="number" placeholder="Тоон 1">
+    <input id="n4" type="number" placeholder="Тоон 2">
+    <button onclick="min2()">Бодолт</button>
+    <p id="r2"></p>
+  </section>
+
+  <section>
+    <h3>3. Гурван тооны бага</h3>
+    <input id="a1" type="number" placeholder="a">
+    <input id="a2" type="number" placeholder="b">
+    <input id="a3" type="number" placeholder="c">
+    <button onclick="min3()">Бодолт</button>
+    <p id="r3"></p>
+  </section>
+
+  <section>
+    <h3>4. Гурван тооны их</h3>
+    <input id="b1" type="number" placeholder="a">
+    <input id="b2" type="number" placeholder="b">
+    <input id="b3" type="number" placeholder="c">
+    <button onclick="max3()">Бодолт</button>
+    <p id="r4"></p>
+  </section>
+
+  <section>
+    <h3>5. Гурван тооны дундах</h3>
+    <input id="c1" type="number" placeholder="a">
+    <input id="c2" type="number" placeholder="b">
+    <input id="c3" type="number" placeholder="c">
+    <button onclick="middle()">Бодолт</button>
+    <p id="r5"></p>
+  </section>
+
+  <section>
+    <h3>6. Гурван тооны дундаж</h3>
+    <input id="d1" type="number" placeholder="a">
+    <input id="d2" type="number" placeholder="b">
+    <input id="d3" type="number" placeholder="c">
+    <button onclick="average()">Бодолт</button>
+    <p id="r6"></p>
+  </section>
+
+  <section>
+    <h3>7. Эрэмбэ (өсөх)</h3>
+    <input id="e1" type="number">
+    <input id="e2" type="number">
+    <input id="e3" type="number">
+    <button onclick="sortNumbers()">Эрэмбэлэх</button>
+    <p id="r7"></p>
+  </section>
+
+  <section>
+    <h3>8. Эрэмбэ (буурах)</h3>
+    <input id="f1" type="number">
+    <input id="f2" type="number">
+    <input id="f3" type="number">
+    <button onclick="sortDesc()">Эрэмбэлэх</button>
+    <p id="r8"></p>
+  </section>
+
+  <section>
+    <h3>9. Анхны тоо мөн үү?</h3>
+    <input id="primeNum" type="number">
+    <button onclick="checkPrime()">Шалгах</button>
+    <p id="r9"></p>
+  </section>
+
+  <section>
+    <h3>10. Палиндром тоо</h3>
+    <input id="palNum" type="number">
+    <button onclick="checkPalindrome()">Шалгах</button>
+    <p id="r10"></p>
+  </section>
+
+  <section>
+    <h3>11. Палиндром анхны тоонууд</h3>
+    <input id="limit" type="number" placeholder="1000">
+    <button onclick="palPrimeList()">Үзүүлэх</button>
+    <p id="r11"></p>
+  </section>
+
+  <script>
+    function max2() {
+      let a = +n1.value, b = +n2.value;
+      r1.innerText = isNaN(a)||isNaN(b) ? "Тоогоо зөв оруулна уу" : "Их нь: " + Math.max(a,b);
+    }
+
+    function min2() {
+      let a = +n3.value, b = +n4.value;
+      r2.innerText = isNaN(a)||isNaN(b) ? "Тоогоо зөв оруулна уу" : "Бага нь: " + Math.min(a,b);
+    }
+
+    function min3() {
+      let a = +a1.value, b = +a2.value, c = +a3.value;
+      r3.innerText = isNaN(a)||isNaN(b)||isNaN(c) ? "Алдаа" : "Бага нь: " + Math.min(a,b,c);
+    }
+
+    function max3() {
+      let a = +b1.value, b = +b2.value, c = +b3.value;
+      r4.innerText = isNaN(a)||isNaN(b)||isNaN(c) ? "Алдаа" : "Их нь: " + Math.max(a,b,c);
+    }
+
+    function middle() {
+      let arr=[+c1.value,+c2.value,+c3.value];
+      r5.innerText = arr.some(isNaN) ? "Алдаа" : "Дундах нь: " + arr.sort((a,b)=>a-b)[1];
+    }
+
+    function average() {
+      let a=+d1.value,b=+d2.value,c=+d3.value;
+      r6.innerText = isNaN(a)||isNaN(b)||isNaN(c) ? "Алдаа" : "Дундаж: " + ((a+b+c)/3).toFixed(2);
+    }
+
+    function sortNumbers() {
+      let arr=[+e1.value,+e2.value,+e3.value];
+      r7.innerText = arr.some(isNaN) ? "Алдаа" : arr.sort((a,b)=>a-b).join(", ");
+    }
+
+    function sortDesc() {
+      let arr=[+f1.value,+f2.value,+f3.value];
+      r8.innerText = arr.some(isNaN) ? "Алдаа" : arr.sort((a,b)=>b-a).join(", ");
+    }
+
+    function checkPrime() {
+      let n=+primeNum.value;
+      if(n<2){ r9.innerText="Анхны биш"; return; }
+      for(let i=2;i<=Math.sqrt(n);i++) if(n%i===0){ r9.innerText="Анхны биш"; return; }
+      r9.innerText="Анхны тоо мөн";
+    }
+
+    function checkPalindrome() {
+      let s=palNum.value;
+      r10.innerText = s===s.split('').reverse().join('') ? "Палиндром мөн" : "Палиндром биш";
+    }
+
+    function palPrimeList() {
+      let limit=+limit.value, res=[];
+      for(let i=2;i<=limit;i++){
+        if(isPrime(i) && isPal(i+"")) res.push(i);
+      }
+      r11.innerText=res.join(", ");
+    }
+
+    function isPrime(n){
+      if(n<2) return false;
+      for(let i=2;i<=Math.sqrt(n);i++) if(n%i===0) return false;
+      return true;
+    }
+
+    function isPal(s){
+      return s===s.split('').reverse().join('');
+    }
+  </script>
+</body>
+</html>
